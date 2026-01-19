@@ -1,0 +1,28 @@
+image:
+  repository: ""   # set by Jenkins at deploy time (ECR repo URL)
+  tag: "latest"
+
+replicaCount: 1
+
+service:
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  host: "" # optional; leave blank to use ALB DNS
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+hpa:
+  enabled: true
+  minReplicas: 4
+  maxReplicas: 12   # 4 nodes * 3 pods per node = 12 (target)
+  cpuUtilization: 50
+  memoryUtilization: 50
