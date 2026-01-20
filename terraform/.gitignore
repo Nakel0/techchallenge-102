@@ -1,0 +1,16 @@
+cat <<EOF > .gitignore
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+
+# Jenkins
+jenkins_home/
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+EOF
